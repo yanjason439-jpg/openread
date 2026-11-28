@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><title>OpenRead Reader</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="reader.css"></head>
+<body>
+  <div id="progress"><div></div></div>
+  <div class="bar">
+    <strong>OpenRead</strong>
+    <div class="tools">
+      <button id="fm" title="Smaller text">A−</button><button id="fp" title="Larger text">A+</button>
+      <select id="lh" title="Line spacing"><option value="1.5">Tight</option><option value="1.75" selected>Normal</option><option value="2.05">Loose</option></select>
+      <select id="theme" title="Theme"><option value="light">Light</option><option value="dark">Dark</option><option value="sepia">Sepia</option></select>
+      <button id="sum">Summarize</button>
+      <select id="lang"></select><button id="tr">Translate</button>
+    </div>
+  </div>
+  <div class="layout">
+    <article id="doc"><div class="loading">Loading…</div></article>
+    <aside id="side"></aside>
+  </div>
+  <script src="../shared/util.js"></script>
+  <script src="reader.js"></script>
+</body></html>

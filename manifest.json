@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "OpenRead",
+  "version": "1.0.0",
+  "description": "One click. Find a legitimate way to read: detects paywalls, finds authorized open-access and library versions, and offers a clean reader.",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": [
+    "https://api.openalex.org/*",
+    "https://api.crossref.org/*",
+    "https://api.unpaywall.org/*"
+  ],
+  "optional_host_permissions": [
+    "https://api.openai.com/*",
+    "https://api.anthropic.com/*"
+  ],
+  "action": {
+    "default_title": "OpenRead",
+    "default_popup": "popup/popup.html",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+  },
+  "background": { "service_worker": "background/service-worker.js" },
+  "options_page": "options/options.html",
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+}

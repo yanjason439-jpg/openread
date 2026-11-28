@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>OpenRead Settings</title>
+<style>
+body{font:14px/1.5 system-ui,sans-serif;max-width:640px;margin:32px auto;padding:0 18px;color:#1f2328}
+@media(prefers-color-scheme:dark){body{background:#14161a;color:#d9dce1}input,select{background:#1c2026;color:inherit;border-color:#333}}
+h1{font-size:22px}h2{font-size:15px;margin:26px 0 6px}label{display:block;margin:10px 0 3px;font-weight:600}
+input,select{width:100%;padding:7px 9px;border:1px solid #ccd;border-radius:7px;font:inherit}
+.hint{color:#6b7280;font-size:12px;margin:2px 0}.row{display:flex;gap:8px;align-items:center}.row input{width:auto}
+button{padding:7px 14px;border:0;border-radius:7px;background:#2563eb;color:#fff;font-weight:600;cursor:pointer;margin:14px 8px 0 0}
+button.alt{background:transparent;color:#2563eb;border:1px solid #2563eb}#msg{margin-top:12px;color:#15803d}
+</style></head><body>
+<h1>OpenRead settings</h1>
+<h2>Discovery</h2>
+<label for="email">Email (for Unpaywall and OpenAlex)</label>
+<input id="email" type="email" placeholder="you@example.com">
+<div class="hint">Unpaywall requires an email with each request. It is sent only to the open-access services and is never used for anything else.</div>
+<label for="proxy">Library proxy prefix (optional)</label>
+<input id="proxy" placeholder="https://login.ezproxy.yourlibrary.edu/login?url=">
+<div class="hint">Get this from your library. OpenRead appends the article URL; you sign in with your own library credentials.</div>
+<h2>AI assistant (optional)</h2>
+<label for="prov">Provider</label>
+<select id="prov"><option value="openai">OpenAI</option><option value="anthropic">Anthropic</option></select>
+<label for="key">API key</label><input id="key" type="password" autocomplete="off">
+<div class="hint">Stored only in this browser (chrome.storage.local, not encrypted) and sent only to the provider you choose. Use a key with a spending limit.</div>
+<label for="model">Model (blank = default)</label><input id="model" placeholder="gpt-4o-mini / claude-haiku-5-5">
+<h2>Privacy</h2>
+<div class="row"><input id="hist" type="checkbox"><label for="hist" style="margin:0;font-weight:400">Keep a local reading history (titles and URLs of articles I open OpenRead on)</label></div>
+<button id="save">Save</button><button id="clh" class="alt">Clear history</button><button id="clc" class="alt">Clear search cache</button>
+<div id="msg"></div>
+<script src="../shared/util.js"></script><script src="options.js"></script>
+</body></html>
